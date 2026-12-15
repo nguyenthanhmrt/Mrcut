@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mrcut — CapCut-style Mobile Video Editor Mockup</title>
+<style>
+  :root {
+    --primary: #00E5FF;
+    --on-primary: #041318;
+    --secondary: #FF2E63;
+    --background: #0A0A0D;
+    --surface: #14141A;
+    --surface-elevated: #1C1C24;
+    --surface-card: #24242F;
+    --on-surface: #F8FAFC;
+    --muted: #94A3B8;
+    --outline: #2A2A36;
+    --track-text: #7C3AED;
+    --track-audio: #059669;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #050507; color: var(--on-surface); display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; padding: 24px; }
+  .phone { width: 390px; height: 844px; background: var(--background); border-radius: 36px; border: 2px solid var(--outline); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
+  .topbar { height: 56px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: var(--surface); border-bottom: 1px solid var(--outline); }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+  .btn-primary { background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: 13px; padding: 8px 16px; border-radius: 999px; border: none; }
+  .hero { margin: 16px; padding: 28px 20px; border-radius: var(--radius-lg); background: linear-gradient(135deg, #00E5FF 0%, #2563EB 100%); color: #041318; text-align: center; }
+  .hero h2 { font-size: 20px; font-weight: 800; margin-top: 8px; }
+  .hero p { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+  .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 16px 16px; }
+  .quick-item { background: var(--surface-elevated); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 12px 6px; text-align: center; font-size: 11px; color: var(--on-surface); }
+  .section-title { padding: 8px 16px; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .project-card { margin: 0 16px 10px; background: var(--surface); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 12px; display: flex; gap: 12px; align-items: center; }
+  .thumb { width: 64px; height: 64px; border-radius: var(--radius-sm); background: linear-gradient(135deg, #1E293B, #0F172A); border: 1px solid var(--outline); }
+  .preview { flex: 1; background: #000; display: flex; align-items: center; justify-content: center; position: relative; }
+  .canvas-9-16 { width: 170px; height: 300px; border-radius: 12px; background: linear-gradient(160deg, #0f172a, #1d4ed8, #06b6d4); position: relative; border: 1px solid var(--outline); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 36px; }
+  .overlay-text { background: rgba(17,17,24,0.8); padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 14px; border: 1px solid var(--primary); }
+  .transport { height: 48px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-top: 1px solid var(--outline); font-size: 12px; color: var(--muted); }
+  .timeline { height: 210px; background: #0D0D12; position: relative; padding: 12px 0; overflow: hidden; }
+  .playhead { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #FFF; z-index: 5; }
+  .track { height: 46px; margin: 10px 16px; border-radius: 8px; border: 2px solid var(--primary); background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%); display: flex; align-items: center; padding: 0 10px; font-size: 11px; }
+  .track-text { height: 28px; margin: 8px 40px; border-radius: 6px; background: var(--track-text); display: flex; align-items: center; padding: 0 8px; font-size: 11px; }
+  .track-audio { height: 28px; margin: 8px 16px; border-radius: 6px; background: var(--track-audio); display: flex; align-items: center; padding: 0 8px; font-size: 11px; }
+  .dock { height: 72px; background: var(--surface); border-top: 1px solid var(--outline); display: flex; justify-content: space-around; align-items: center; font-size: 10px; color: var(--muted); }
+  .dock .active { color: var(--primary); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar">
+      <div class="brand"><span class="brand-dot"></span>Mrcut</div>
+      <span style="font-size:12px;color:var(--muted)">v1.0 Studio</span>
+    </div>
+    <div class="hero">
+      <div style="font-size:28px;font-weight:900">+</div>
+      <h2>Dự án mới</h2>
+      <p>Chọn video từ thư viện để cắt ghép chuyên nghiệp</p>
+    </div>
+    <div class="quick-row">
+      <div class="quick-item">✂️<br/>Cắt nhanh</div>
+      <div class="quick-item">🎞️<br/>Ghép clip</div>
+      <div class="quick-item">🎵<br/>Chèn nhạc</div>
+      <div class="quick-item">✨<br/>Video mẫu</div>
+    </div>
+    <div class="section-title">Dự án gần đây</div>
+    <div class="project-card">
+      <div class="thumb"></div>
+      <div>
+        <div style="font-weight:700;font-size:14px">Vlog Đà Lạt 2026</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">00:18 · 3 clip · 9:16</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="topbar">
+      <span style="font-size:18px">✕</span>
+      <span style="font-size:12px;background:var(--surface-elevated);padding:4px 10px;border-radius:999px;border:1px solid var(--outline)">1080P · 9:16</span>
+      <button class="btn-primary">Xuất</button>
+    </div>
+    <div class="preview">
+      <div class="canvas-9-16">
+        <div class="overlay-text">Mrcut Pro Studio</div>
+      </div>
+    </div>
+    <div class="transport">
+      <span>00:04.2 / 00:15.0</span>
+      <span style="font-size:20px;color:#FFF">▶</span>
+      <span>↶ ↷</span>
+    </div>
+    <div class="timeline">
+      <div class="playhead"></div>
+      <div class="track">clip_01.mp4 · 1.0x</div>
+      <div class="track-text">T · Mrcut Pro Studio</div>
+      <div class="track-audio">🎵 Lo-fi Beat.mp3</div>
+    </div>
+    <div class="dock">
+      <div class="active">Chỉnh sửa</div>
+      <div>Âm thanh</div>
+      <div>Văn bản</div>
+      <div>Nhãn dán</div>
+      <div>Bộ lọc</div>
+      <div>Điều chỉnh</div>
+      <div>Tỷ lệ</div>
+    </div>
+  </div>
+</body>
+</html>

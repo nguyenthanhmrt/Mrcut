@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Dark Obsidian Studio Background -->
+    <path
+        android:fillColor="#0D0E14"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Subtle inner rounded badge -->
+    <path
+        android:fillColor="#161822"
+        android:pathData="M24,14h60a10,10 0,0 1,10 10v60a10,10 0,0 1,-10 10h-60a10,10 0,0 1,-10 -10v-60a10,10 0,0 1,10 -10z" />
+    <!-- Left cyan blade / M stroke -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M26,74 L26,34 L36,34 L54,54 L46,63 L36,51 L36,74 Z" />
+    <!-- Right coral-cyan M stroke / cut scissor accent -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M82,74 L82,34 L72,34 L54,54 L62,63 L72,51 L72,74 Z" />
+    <!-- Center playhead cut diamond -->
+    <path
+        android:fillColor="#FF2E63"
+        android:pathData="M54,24 L59,31 L54,38 L49,31 Z" />
+    <!-- Bottom timeline bar accent -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M30,80 L78,80 A2,2 0 0 1 78,84 L30,84 A2,2 0 0 1 30,80 Z" />
+</vector>
