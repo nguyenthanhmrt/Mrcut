@@ -165,4 +165,29 @@ class TimelineEngineTest {
         assertEquals(2, glossary.size)
         assertEquals("Mrcut" to "Mrcut", glossary[0])
     }
+
+    @Test
+    fun lameMp3EncoderProducesValidMp3Frames() {
+        val sr = 24_000
+        val samples = FloatArray(sr / 2) { i ->
+            kotlin.math.sin(2.0 * Math.PI * 440.0 * i / sr).toFloat() * 0.5f
+        }
+        val out = java.io.File.createTempFile("mrcut_test_", ".mp3")
+        try {
+            com.mrcut.editor.engine.AudioConverterEngine.encodeMp3Lame(
+                left = samples,
+                right = null,
+                sampleRate = sr,
+                bitrateKbps = 64,
+                outFile = out,
+            )
+            val bytes = out.readBytes()
+            assertTrue("MP3 output too small: ${bytes.size}", bytes.size > 2000)
+            // Verify standard MPEG audio frame sync (0xFF followed by 0xE0..0xFF)
+            assertEquals(0xFF, bytes[0].toInt() and 0xFF)
+            assertTrue((bytes[1].toInt() and 0xE0) == 0xE0)
+        } finally {
+            out.delete()
+        }
+    }
 }

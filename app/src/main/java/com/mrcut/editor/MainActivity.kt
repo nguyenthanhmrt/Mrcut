@@ -29,6 +29,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mrcut.editor.model.EditorTool
 import com.mrcut.editor.ui.AppTheme
 import com.mrcut.editor.ui.MrcutColors
+import com.mrcut.editor.ui.audio.AudioStudioTab
+import com.mrcut.editor.ui.audio.AudioToolsScreen
 import com.mrcut.editor.ui.editor.EditorScreen
 import com.mrcut.editor.ui.home.HomeScreen
 import com.mrcut.editor.ui.viewmodel.EditorViewModel
@@ -78,6 +80,7 @@ private fun MrcutRoot(viewModel: EditorViewModel = viewModel()) {
 
     var pendingInitialTool by remember { mutableStateOf(EditorTool.NONE) }
     var pickingForAppend by remember { mutableStateOf(false) }
+    var openAudioStudioTab by remember { mutableStateOf<AudioStudioTab?>(null) }
 
     val videoPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenMultipleDocuments(),
@@ -168,7 +171,17 @@ private fun MrcutRoot(viewModel: EditorViewModel = viewModel()) {
                 .fillMaxSize()
                 .padding(bottom = innerPadding.calculateBottomPadding().coerceAtMost(0.dp)),
         ) {
-            if (state.activeProject == null) {
+            if (openAudioStudioTab != null) {
+                AudioToolsScreen(
+                    initialTab = openAudioStudioTab!!,
+                    hasNanoClone = state.hasNanoClone,
+                    onBack = { openAudioStudioTab = null },
+                    onCloneVoiceUri = { uri ->
+                        openAudioStudioTab = null
+                        viewModel.cloneVoiceFromUri(uri)
+                    },
+                )
+            } else if (state.activeProject == null) {
                 HomeScreen(
                     state = state,
                     onPickVideos = { tool ->
@@ -176,6 +189,7 @@ private fun MrcutRoot(viewModel: EditorViewModel = viewModel()) {
                         pickingForAppend = false
                         videoPicker.launch(arrayOf("video/*"))
                     },
+                    onOpenAudioStudio = { tab -> openAudioStudioTab = tab },
                     onCreateDemo = { viewModel.createDemoProject() },
                     onOpenProject = { viewModel.openProject(it) },
                     onRenameProject = { id, name -> viewModel.renameProject(id, name) },
@@ -200,6 +214,7 @@ private fun MrcutRoot(viewModel: EditorViewModel = viewModel()) {
                     onPickCloneAudio = {
                         cloneAudioPicker.launch(arrayOf("audio/*"))
                     },
+                    onOpenAudioStudio = { tab -> openAudioStudioTab = tab },
                     onPickSrtFile = {
                         srtPicker.launch(arrayOf("*/*"))
                     },

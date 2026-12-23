@@ -2,7 +2,13 @@
 
 **Mrcut** (`com.mrcut.editor`) là ứng dụng chỉnh sửa video native Android (Kotlin + Jetpack Compose + AndroidX Media3 + ONNX Runtime) phong cách CapCut, tích hợp lồng tiếng AI offline từ nền tảng **Bóng AI (VieNeu-TTS v3 Nano)**, Auto-Sub, Dịch AI theo ngữ cảnh và tối ưu 120Hz LTPO cho Android 17.
 
-## Tính năng nổi bật (v1.7.0)
+## Tính năng nổi bật (v1.8.0)
+
+### 🎧 Xưởng MP3 & Clone Giọng (Mới v1.8.0)
+- **Đổi đuôi Video → `.MP3` / `.WAV` / `.M4A`**: xuất MP3 thật bằng bộ mã hóa LAME (`jump3r`), WAV 16-bit lossless, và M4A (AAC-LC phần cứng `MediaCodec`).
+- **Chuẩn hóa Clone giọng 1 chạm**: tự động lọc khoảng lặng đầu/cuối, chuyển mono 24 kHz và cân bằng âm lượng (-1 dB), kèm nút **🧬 Dùng file này để Clone giọng VieNeu ngay**.
+- **Cắt MP3 / Audio theo Sóng âm**: nghe thử trực tiếp và kéo thanh chọn chính xác khoảng thời gian muốn cắt.
+- **Nén MP3 (64 / 96 / 128 / 192 kbps)**: giảm dung lượng MP3 nhanh chóng, hiển thị dung lượng trước/sau & `% giảm`, tự lưu vào `Music/Mrcut/`.
 
 ### 🎬 Chỉnh sửa Video & Timeline đa track
 - **Multi-track Timeline trực quan**: dải khung hình video (filmstrip), **kéo cắt trực tiếp 2 đầu clip (Direct Trim Handles)**, nút chuyển cảnh giữa clip (**Mờ đen / Chớp trắng / Phóng to**), track Văn bản/Nhãn dán, track Nhạc nền (BGM) và track Giọng nói độc lập có **biểu đồ sóng âm thật (Audio Waveform)**.

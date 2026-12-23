@@ -29,6 +29,7 @@ import com.mrcut.editor.engine.WhisperModelTier
 import com.mrcut.editor.model.TextAnimation
 import com.mrcut.editor.model.TextStylePreset
 import com.mrcut.editor.ui.MrcutColors
+import com.mrcut.editor.ui.audio.AudioStudioTab
 import com.mrcut.editor.ui.viewmodel.EditorUiState
 import com.mrcut.editor.ui.viewmodel.EditorViewModel
 import com.mrcut.editor.voice.VoiceEngineMode
@@ -39,6 +40,7 @@ fun VoiceAiPanel(
     state: EditorUiState,
     viewModel: EditorViewModel,
     onPickCloneAudio: () -> Unit,
+    onOpenAudioStudio: (AudioStudioTab) -> Unit,
     onStartSpeechDictation: ((String) -> Unit) -> Unit,
 ) {
     val dlProgress by viewModel.modelDownloadProgress.collectAsStateWithLifecycle()
@@ -185,6 +187,22 @@ fun VoiceAiPanel(
                                 text = if (state.hasNanoClone) "🧬 Clone MP3" else "⬇ Gói Clone (+92MB)",
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                 color = MrcutColors.Secondary,
+                            )
+                        }
+                    }
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(MrcutColors.PrimaryDim)
+                                .border(1.dp, MrcutColors.Primary.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
+                                .clickable { onOpenAudioStudio(AudioStudioTab.VIDEO_TO_AUDIO) }
+                                .padding(horizontal = 10.dp, vertical = 7.dp),
+                        ) {
+                            Text(
+                                text = "🎧 Tách/Cắt MP3",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MrcutColors.Primary,
                             )
                         }
                     }

@@ -12,8 +12,8 @@ android {
         applicationId = "com.mrcut.editor"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.7.0"
+        versionCode = 9
+        versionName = "1.8.0"
         ndk {
             abiFilters += listOf("arm64-v8a")
         }
@@ -74,6 +74,7 @@ dependencies {
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.25.1")
+    implementation("de.sciss:jump3r:1.0.5")
 
     testImplementation("junit:junit:4.13.2")
     debugImplementation("androidx.compose.ui:ui-tooling")

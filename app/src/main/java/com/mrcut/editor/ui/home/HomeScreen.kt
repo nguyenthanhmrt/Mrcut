@@ -30,6 +30,7 @@ import com.mrcut.editor.engine.TimelineEngine
 import com.mrcut.editor.model.EditorTool
 import com.mrcut.editor.model.MrcutProject
 import com.mrcut.editor.ui.MrcutColors
+import com.mrcut.editor.ui.audio.AudioStudioTab
 import com.mrcut.editor.ui.viewmodel.EditorUiState
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -39,6 +40,7 @@ import java.util.Locale
 fun HomeScreen(
     state: EditorUiState,
     onPickVideos: (EditorTool) -> Unit,
+    onOpenAudioStudio: (AudioStudioTab) -> Unit,
     onCreateDemo: () -> Unit,
     onOpenProject: (MrcutProject) -> Unit,
     onRenameProject: (String, String) -> Unit,
@@ -200,6 +202,52 @@ fun HomeScreen(
                 }
             }
 
+            // Audio & MP3 Studio Card (Video -> MP3/WAV/M4A, Trim MP3, Compress MP3)
+            item {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(MrcutColors.Surface)
+                        .border(1.dp, MrcutColors.Border, RoundedCornerShape(18.dp))
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Rounded.GraphicEq, null, tint = MrcutColors.Primary, modifier = Modifier.size(20.dp))
+                            Text(
+                                text = "Xưởng MP3 & Clone Giọng",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = MrcutColors.TextPrimary,
+                            )
+                        }
+                        Text("MP3 · WAV · M4A", style = MaterialTheme.typography.labelSmall, color = MrcutColors.Primary)
+                    }
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        AudioShortcutChip(
+                            modifier = Modifier.weight(1f),
+                            label = "Video → MP3",
+                            onClick = { onOpenAudioStudio(AudioStudioTab.VIDEO_TO_AUDIO) },
+                        )
+                        AudioShortcutChip(
+                            modifier = Modifier.weight(1f),
+                            label = "✂️ Cắt MP3",
+                            onClick = { onOpenAudioStudio(AudioStudioTab.TRIM_MP3) },
+                        )
+                        AudioShortcutChip(
+                            modifier = Modifier.weight(1f),
+                            label = "🗜️ Nén MP3",
+                            onClick = { onOpenAudioStudio(AudioStudioTab.COMPRESS_MP3) },
+                        )
+                    }
+                }
+            }
+
             // Recent Projects Header
             item {
                 Row(
@@ -260,6 +308,30 @@ fun HomeScreen(
                 onRenameProject(target.id, newName)
                 renamingProject = null
             },
+        )
+    }
+}
+
+@Composable
+private fun AudioShortcutChip(
+    modifier: Modifier = Modifier,
+    label: String,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(MrcutColors.SurfaceElevated)
+            .border(1.dp, MrcutColors.BorderLight, RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 9.dp, horizontal = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            color = MrcutColors.TextPrimary,
+            maxLines = 1,
         )
     }
 }

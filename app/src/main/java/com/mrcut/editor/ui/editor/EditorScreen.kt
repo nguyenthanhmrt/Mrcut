@@ -53,6 +53,7 @@ import androidx.media3.ui.PlayerView
 import com.mrcut.editor.engine.TimelineEngine
 import com.mrcut.editor.model.*
 import com.mrcut.editor.ui.MrcutColors
+import com.mrcut.editor.ui.audio.AudioStudioTab
 import com.mrcut.editor.ui.export.ExportDialog
 import com.mrcut.editor.ui.viewmodel.EditorUiState
 import com.mrcut.editor.ui.viewmodel.EditorViewModel
@@ -69,6 +70,7 @@ fun EditorScreen(
     onPickAudio: () -> Unit,
     onPickImageOverlay: () -> Unit,
     onPickCloneAudio: () -> Unit,
+    onOpenAudioStudio: (AudioStudioTab) -> Unit,
     onPickSrtFile: () -> Unit,
     onExportSrtFile: () -> Unit,
     onStartLiveRecording: () -> Unit,
@@ -369,6 +371,7 @@ fun EditorScreen(
                 onPickAudio = onPickAudio,
                 onPickImageOverlay = onPickImageOverlay,
                 onPickCloneAudio = onPickCloneAudio,
+                onOpenAudioStudio = onOpenAudioStudio,
                 onPickSrtFile = onPickSrtFile,
                 onExportSrtFile = onExportSrtFile,
                 onStartLiveRecording = onStartLiveRecording,

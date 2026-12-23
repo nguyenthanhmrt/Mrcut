@@ -24,6 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrcut.editor.engine.TimelineEngine
 import com.mrcut.editor.model.*
 import com.mrcut.editor.ui.MrcutColors
+import com.mrcut.editor.ui.audio.AudioStudioTab
 import com.mrcut.editor.ui.viewmodel.EditorUiState
 import com.mrcut.editor.ui.viewmodel.EditorViewModel
 import com.mrcut.editor.voice.BuiltInSfx
@@ -105,6 +106,7 @@ fun ActiveToolPanel(
     onPickAudio: () -> Unit,
     onPickImageOverlay: () -> Unit,
     onPickCloneAudio: () -> Unit,
+    onOpenAudioStudio: (AudioStudioTab) -> Unit,
     onPickSrtFile: () -> Unit,
     onExportSrtFile: () -> Unit,
     onStartLiveRecording: () -> Unit,
@@ -153,7 +155,7 @@ fun ActiveToolPanel(
         when (state.activeTool) {
             EditorTool.EDIT -> selectedClip?.let { EditClipPanel(it, viewModel) }
             EditorTool.AUDIO -> AudioPanel(project, onPickAudio, onStartLiveRecording, viewModel)
-            EditorTool.VOICE -> VoiceAiPanel(state, viewModel, onPickCloneAudio, onStartSpeechDictation)
+            EditorTool.VOICE -> VoiceAiPanel(state, viewModel, onPickCloneAudio, onOpenAudioStudio, onStartSpeechDictation)
             EditorTool.SUBTITLE -> SubtitleTranslatePanel(state, viewModel, onPickSrtFile, onExportSrtFile, onStartSpeechDictation)
             EditorTool.TEXT -> TextPanel(project, state.selectedTextId, viewModel)
             EditorTool.OVERLAY -> ImageOverlayPanel(project, state.selectedImageId, onPickImageOverlay, viewModel)
